@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  @apply bg-ink-50 text-ink-900 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-ink-200 shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply btn bg-white border border-ink-200 text-ink-800 hover:bg-ink-50;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .field-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-ink-500;
+  }
+}
+
+/* Diff highlight */
+.diff-add { background: rgba(4,120,87,0.10); border-left: 3px solid #047857; }
+.diff-del { background: rgba(190,18,60,0.08); border-left: 3px solid #be123c; text-decoration: line-through; text-decoration-color: rgba(190,18,60,0.5); }
+.diff-chg { background: rgba(194,120,3,0.10); border-left: 3px solid #c27803; }
+
+.drag-target { outline: 2px dashed transparent; transition: outline-color 120ms ease, background-color 120ms ease; }
+.drag-over { outline-color: #3a61f5; background-color: #eef4ff; }
+
+.component-updated { box-shadow: inset 3px 0 0 #c27803; }
+.component-selected { box-shadow: inset 3px 0 0 #2a47d8; background: #f7f9ff; }
